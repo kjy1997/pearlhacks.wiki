@@ -10,41 +10,41 @@ Creating pull requests is a common practice for many Visual Studio users from di
 # Project Documentation
 
 ## Project Structure
-* [CreatePRPackage.cs](#CreatePRPackage.cs)
+* [CreatePRPackage.cs](#createprpackage)
 * ### Controls ###
   + #### ViewModel ####
-    - [CreatePullRequestViewModel.cs](#CreatePullRequestViewModel.cs)
-    - [ViewModelBase.cs](#ViewModelBase.cs)
-  + [NewPRToolWindow.cs](#NewPRToolWindow.cs)
+    - [CreatePullRequestViewModel.cs](#createpullrequestviewmodel)
+    - [ViewModelBase.cs](#viewmodelbase)
+  + [NewPRToolWindow.cs](#newprtoolwindow)
   + [NewPRToolWindowControl.xaml](#NewPRToolWindowControl.xaml)
     - [NewPRToolWindowControl.xaml.cs](#NewPRToolWindowControl.xaml.cs)
 * ### ErrorHandling ###
-  + [DisplayableError.cs](#DisplayableError.cs)
-  + [ErrorManager.cs](#ErrorManager.cs)
-  + [LinkMessageToVisibilityConverter.cs](#LinkMessageToVisibilityConverter.cs)
+  + [DisplayableError.cs](#displayableerror)
+  + [ErrorManager.cs](#errormanager)
+  + [LinkMessageToVisibilityConverter.cs](#linkmessagetovisibilityconverter)
 * ### Repo ###
-  + [ClientContext.cs](#ClientContext.cs)
-  + [HttpLogger.cs](#HttpLogger.cs)
-  + [IRepoConnection.cs](#IRepoConnection.cs)
-  + [VSTSRepoConnection.cs](#VSTSRepoConnection.cs)
+  + [ClientContext.cs](#clientcontext)
+  + [HttpLogger.cs](#httplogger)
+  + [IRepoConnection.cs](#irepoconnection)
+  + [VSTSRepoConnection.cs](#vstsrepoconnection)
 * ### TeamExplorer ###
   + #### Base ####
-    - [ServiceProvideBase.cs](#ServiceProviderBase.cs)
-    - [TeamExplorerBase.cs](#TeamExplorerBase.cs)
-    - [TeamExplorerBaseSection.cs](#TeamExplorerBaseSection.cs)
+    - [ServiceProvideBase.cs](#serviceproviderbase)
+    - [TeamExplorerBase.cs](#teamexplorerbase)
+    - [TeamExplorerBaseSection.cs](#teamexplorerbasesection)
   + #### CreatePROverrideSection ####
-    - [CreatePROverrideSection.cs](#CreatePROverrideSection.cs)
+    - [CreatePROverrideSection.cs](#createproverridesection)
   + #### Notifications ####
-    - [CreatePRNotificationInjection.cs](#CreatePRNotificationInjection.cs)
-  + [LocalUtils.cs](#LocalUtils.cs)
+    - [CreatePRNotificationInjection.cs](#createprnotificationinjection)
+  + [LocalUtils.cs](#localutils)
 * ### Telemetry ###
-  + [TelemetryLogger.cs](#TelemetryLogger.cs)
+  + [TelemetryLogger.cs](#telemetrylogger)
 
 ## Document Details
-### CreatePRPackage.cs
+### CreatePRPackage
 + CreatePRPackage instance
 + Initialize notification injection
-### CreatePullRequestViewModel.cs
+### CreatePullRequestViewModel
 + View Model of the Create PR form. 
   - Populate, reset and clear the form
 + Load basic information from VSTS API for Create PR form asynchronously such as: 
@@ -54,9 +54,9 @@ Creating pull requests is a common practice for many Visual Studio users from di
 + Send information to VSTS
   - View model on creating pull request button
 
-### ViewModelBase.cs
+### ViewModelBase
 + Base class for all view model classes(right now there is only one), providing support for property change notifications
-### NewPRToolWindow.cs
+### NewPRToolWindow
 + Inherited from TeamExplorerPageBase for integrating with CCA
 + Initialize the tool window and attach the view model associated with Create PR window
 + Show and close Create PR tool window
@@ -72,41 +72,41 @@ Creating pull requests is a common practice for many Visual Studio users from di
   - Cancel button
   - Sourch branch link
   - Multi-selector controls
-### DisplayableError.cs
+### DisplayableError
   + Generic class object that defines a displayable error in this project
-### ErrorManager.cs
+### ErrorManager
   + Holds errors occurred in the form and provide them to the goldbars in VS
     - Post error
     - Fatal error
-### LinkMessageToVisibilityConverter.cs
+### LinkMessageToVisibilityConverter
   + Display links in an error message notification if there is a link passed. 
-### ClientContext.cs
+### ClientContext
   + Configuration data for current VS client who is logged in:
     - VssCredentials
     - URI
     - Properties
     - VssConnection
-### HttpLogger.cs
+### HttpLogger
   + HttpLogger for ClientContext
-### IRepoConnection.cs
+### IRepoConnection
   + Interface for VSTSRepoConnection
-### VSTSRepoConnection.cs
+### VSTSRepoConnection
   + Initialize and authenticate VSTS connection
   + Fetch branches, team members data and create pull request to VSTS asynchronously
-### ServiceProvideBase.cs
+### ServiceProvideBase
   + ServiceProvider for TeamExplorer base model
-### TeamExplorerBase.cs
+### TeamExplorerBase
   + Set TeamExplorer context and service provider
-### TeamExplorerBaseSection.cs
+### TeamExplorerBaseSection
   + Create an invisible section on TeamExplorer PullRequest page 
-### CreatePROverrideSection.cs
+### CreatePROverrideSection
   + Override New pull reqeust button in TeamExplorer PullRequest page
-### CreatePRNotificationInjection.cs
+### CreatePRNotificationInjection
   + Inject notifications into VS goldbars for:
     - Error messages
     - Success messages
     - Transient message after pushing a branch
-### LocalUtils.cs
+### LocalUtils
   + Getting information from TeamExplorer context such as:
     - Context
     - Current open repo
@@ -117,5 +117,5 @@ Creating pull requests is a common practice for many Visual Studio users from di
     - Current source branch
     - Uncommited changes
     - Unpushed changes
-### TelemetryLogger.cs
+### TelemetryLogger
   + Recording telemetry for all error cases and some click events
